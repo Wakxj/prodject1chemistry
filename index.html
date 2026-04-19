@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Химия сладкого: методические материалы для учителей</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --honey: #D4A373;
+            --cream: #FAEDCD;
+            --chocolate: #6B4F4B;
+            --green-accent: #CCD5AE;
+            --dark: #3D405B;
+            --light-bg: #FEFAE0;
+            --success: #81B29A;
+            --error: #E07A5F;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--light-bg) 0%, var(--cream) 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--honey), var(--chocolate));
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.3s;
+        }
+        
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--chocolate);
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--honey);
+        }
+        
+        /* Герой */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--chocolate) 0%, var(--honey) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            margin-bottom: 1rem;
+        }
+        
+        .hero-subtitle {
+            color: var(--cream);
+            font-size: 1.3rem;
+            opacity: 0;
+            font-weight: 300;
+            max-width: 600px;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Секции */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--chocolate);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Гипотеза */
+        .hypothesis-box {
+            background: linear-gradient(135deg, var(--cream), var(--light-bg));
+            border-left: 5px solid var(--honey);
+            padding: 2rem;
+            border-radius: 0 15px 15px 0;
+            margin: 2rem 0;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        
+        /* Карточки сравнения */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .flip-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+        
+        .flip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-back {
+            transform: rotateY(180deg);
+            background: var(--dark);
+            color: white;
+            border-radius: 20px;
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sugar-card .card-icon { color: var(--chocolate); }
+        .sweetener-card .card-icon { color: var(--green-accent); }
+        .chicory-card .card-icon { color: var(--honey); }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-facts {
+            list-style: none;
+            text-align: left;
+            width: 100%;
+        }
+        
+        .quick-facts li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .quick-facts li::before {
+            content: '•';
+            color: var(--honey);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        /* Таблица */
+        .table-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: var(--chocolate);
+            color: white;
+            padding: 1.2rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--cream);
+        }
+        
+        .comparison-table tr:hover {
+            background: var(--light-bg);
+        }
+        
+        .gi-low { color: var(--success); font-weight: 600; }
+        .gi-high { color: var(--error); font-weight: 600; }
+        
+        /* Методические материалы */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--honey);
+        }
+        
+        .method-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .method-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .method-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .method-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--cream);
+        }
+        
+        .method-card li::before {
+            content: '✓';
+            color: var(--success);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        
+        /* Задания и тесты */
+        .quiz-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+        }
+        
+        .task-card {
+            background: var(--light-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--honey);
+        }
+        
+        .task-card h3 {
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .options {
+            display: grid;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .option-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--honey);
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .option-btn:hover {
+            background: var(--honey);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .option-btn.correct {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+        
+        .option-btn.wrong {
+            background: var(--error);
+            border-color: var(--error);
+            color: white;
+        }
+        
+        .option-btn.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .explanation {
+            display: none;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--success);
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        
+        .explanation.wrong-answer {
+            border-left-color: var(--error);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Рабочие листы */
+        .worksheet-section {
+            background: linear-gradient(135deg, var(--cream), var(--light-bg));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+        }
+        
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .download-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .download-icon {
+            font-size: 3rem;
+            color: var(--chocolate);
+            margin-bottom: 1rem;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: var(--chocolate);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .download-btn:hover {
+            background: var(--honey);
+            transform: scale(1.05);
+        }
+        
+        /* Инфографика */
+        .infographic-section {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            background: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--chocolate);
+        }
+        
+        /* Мифы */
+        .myths-section {
+            margin: 3rem auto;
+        }
+        
+        .myth-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--error);
+            transition: all 0.3s;
+        }
+        
+        .myth-card:hover {
+            transform: translateX(10px);
+        }
+        
+        .myth-card.truth {
+            border-left-color: var(--success);
+        }
+        
+        .myth-label {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .myth-label.myth {
+            background: var(--error);
+            color: white;
+        }
+        
+        .myth-label.truth {
+            background: var(--success);
+            color: white;
+        }
+        
+        /* Источники */
+        .sources-section {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .sources-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .sources-list a {
+            color: var(--honey);
+            text-decoration: none;
+        }
+        
+        /* Кнопка поделиться */
+        .share-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 2rem;
+            background: var(--chocolate);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .share-btn:hover {
+            background: var(--honey);
+            transform: scale(1.1);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .cards-container { grid-template-columns: 1fr; }
+            .method-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .download-grid { grid-template-columns: 1fr; }
+            .table-section { padding: 1.5rem; overflow-x: auto; }
+            .comparison-table { font-size: 0.9rem; }
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--honey);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .scroll-top:hover {
+            background: var(--chocolate);
+            transform: translateY(-5px);
+        }
+        
+        .scroll-top.show {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-flask"></i> Химия сладкого</div>
+            <ul class="nav-links">
+                <li><a href="#theory">Теория</a></li>
+                <li><a href="#comparison">Сравнение</a></li>
+                <li><a href="#myths">Мифы</a></li>
+                <li><a href="#tasks">Задания</a></li>
+                <li><a href="#materials">Материалы</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Герой -->
+    <section class="hero" style="padding-top: 80px;">
+        <h1>Химия сладкого</h1>
+        <p class="hero-subtitle">Методические материалы для уроков химии по теме сахара, сахарозаменителей и сиропа топинамбура</p>
+        <div class="hero-tag"><i class="fas fa-graduation-cap"></i> Для учителей и старшеклассников</div>
+    </section>
+    
+    <!-- Гипотеза -->
+    <section id="theory">
+        <h2 class="section-title">Гипотеза проекта</h2>
+        <div class="hypothesis-box">
+            <i class="fas fa-lightbulb" style="color: var(--honey); margin-right: 0.5rem;"></i>
+            <strong>Гипотеза:</strong> Если создать сайт с готовыми материалами для урока химии по теме сахара и сахарозаменителей, то учителя смогут быстрее подготовить занятие и использовать эту тему как практико-ориентированный пример, повышая интерес учащихся к химии через связь с повседневной жизнью.
+        </div>
+        
+        <h3 style="margin-top: 2rem; color: var(--chocolate); font-family: 'Playfair Display', serif;">Краткая теория для урока</h3>
+        <div class="method-grid">
+            <div class="method-card">
+                <h3><i class="fas fa-atom"></i> Сахароза (C₁₂H₂₂O₁₁)</h3>
+                <p>Дисахарид, состоящий из глюкозы и фруктозы. Получают из сахарной свёклы и тростника.</p>
+                <ul>
+                    <li>ГИ = 65 (высокий)</li>
+                    <li>Энергия: 400 ккал/100г</li>
+                    <li>Быстрое всасывание в кровь</li>
+                    <li>Резкий скачок инсулина</li>
+                </ul>
+            </div>
+            
+            <div class="method-card">
+                <h3><i class="fas fa-leaf"></i> Сахарозаменители</h3>
+                <p>Вещества, придающие сладкий вкус без калорий или с их минимальным содержанием.</p>
+                <ul>
+                    <li>Стевия — экстракт растения</li>
+                    <li>Эритрит — сахарный спирт</li>
+                    <li>Аспартам — синтетический</li>
+                    <li>ГИ = 0 для большинства</li>
+                </ul>
+            </div>
+            
+            <div class="method-card">
+                <h3><i class="fas fa-seedling"></i> Сироп топинамбура</h3>
+                <p>Натуральный продукт из клубней топинамбура, богатый инулином.</p>
+                <ul>
+                    <li>ГИ = 40 (низкий)</li>
+                    <li>Инулин — пребиотик</li>
+                    <li>Минералы: Fe, K, Mg</li>
+                    <li>Витамины группы В</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Карточки сравнения -->
+    <section id="comparison">
+        <h2 class="section-title">Сравнительный анализ</h2>
+        <p class="section-subtitle">Наведите на карточку, чтобы увидеть подробности</p>
+        
+        <div class="cards-container">
+            <div class="flip-card sugar-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <i class="fas fa-cube card-icon"></i>
+                        <h3 class="card-title">Сахар</h3>
+                        <ul class="quick-facts">
+                            <li>ГИ: 65 (высокий)</li>
+                            <li>400 ккал/100г</li>
+                            <li>Быстрый скачок глюкозы</li>
+                            <li>Инсулин → жироотложение</li>
+                            <li>Разрушает зубы</li>
+                            <li>Старит кожу (гликация)</li>
+                            <li>Пустые калории</li>
+                        </ul>
+                    </div>
+                    <div class="card-back">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Проблемы</h3>
+                        <ul class="quick-facts">
+                            <li>Кариес через гликацию</li>
+                            <li>Инсулинорезистентность</li>
+                            <li>Зависимость от сладкого</li>
+                            <li>Ускоренное старение</li>
+                            <li>Нет питательных веществ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card sweetener-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <i class="fas fa-leaf card-icon"></i>
+                        <h3 class="card-title">Сахарозаменители</h3>
+                        <ul class="quick-facts">
+                            <li>ГИ: 0 (нулевой)</li>
+                            <li>0-24 ккал/100г</li>
+                            <li>Не влияют на инсулин</li>
+                            <li>Стевия — послевкусие</li>
+                            <li>Эритрит — метеоризм</li>
+                            <li>Аспартам — споры</li>
+                        </ul>
+                    </div>
+                    <div class="card-back">
+                        <h3><i class="fas fa-balance-scale"></i> Нюансы</h3>
+                        <ul class="quick-facts">
+                            <li>Сохраняют "сладкое привыкание"</li>
+                            <li>Нарушают микробиом</li>
+                            <li>ФКУ — противопоказание</li>
+                            <li>Возможен метаболический дисбаланс</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card chicory-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <i class="fas fa-seedling card-icon"></i>
+                        <h3 class="card-title">Топинамбур</h3>
+                        <ul class="quick-facts">
+                            <li>ГИ: 40 (низкий)</li>
+                            <li>240 ккал/100г</li>
+                            <li>Инулин — пребиотик</li>
+                            <li>Питает микробиом</li>
+                            <li>Минералы и витамины</li>
+                            <li>Медленное усвоение</li>
+                        </ul>
+                    </div>
+                    <div class="card-back">
+                        <h3><i class="fas fa-check-circle"></i> Преимущества</h3>
+                        <ul class="quick-facts">
+                            <li>Длительная сытость</li>
+                            <li>Стабильная энергия</li>
+                            <li>Поддержка иммунитета</li>
+                            <li>Недостаток: высокая цена</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Таблица -->
+    <section class="table-section">
+        <h2 class="section-title">Сводная таблица</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Параметр</th>
+                    <th>Сахар</th>
+                    <th>Стевия</th>
+                    <th>Эритрит</th>
+                    <th>Аспартам</th>
+                    <th>Топинамбур</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Гликемический индекс</strong></td>
+                    <td class="gi-high">65</td>
+                    <td class="gi-low">0</td>
+                    <td class="gi-low">0</td>
+                    <td class="gi-low">0</td>
+                    <td class="gi-low">40</td>
+                </tr>
+                <tr>
+                    <td><strong>Калорийность</strong></td>
+                    <td class="gi-high">400</td>
+                    <td class="gi-low">0-20</td>
+                    <td class="gi-low">0-24</td>
+                    <td class="gi-low">4</td>
+                    <td class="gi-low">240</td>
+                </tr>
+                <tr>
+                    <td><strong>Влияние на инсулин</strong></td>
+                    <td class="gi-high">Высокое</td>
+                    <td class="gi-low">Нет</td>
+                    <td class="gi-low">Нет</td>
+                    <td class="gi-low">Спорное</td>
+                    <td class="gi-low">Низкое</td>
+                </tr>
+                <tr>
+                    <td><strong>Вкус</strong></td>
+                    <td>Нейтральный</td>
+                    <td>Горькое послевкусие</td>
+                    <td>Охлаждающий</td>
+                    <td>Металлический</td>
+                    <td>Карамельный</td>
+                </tr>
+                <tr>
+                    <td><strong>Безопасность</strong></td>
+                    <td>Приемлемо</td>
+                    <td>Высокая</td>
+                    <td>Высокая</td>
+                    <td>Спорная</td>
+                    <td>Высокая</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <!-- Мифы -->
+    <section id="myths" class="myths-section">
+        <h2 class="section-title">Разбор мифов</h2>
+        
+        <div class="myth-card">
+            <span class="myth-label myth">Миф</span>
+            <h3>"Сахарозаменители полностью безопасны и их можно есть без ограничений"</h3>
+            <p>На самом деле: при длительном употреблении нарушают микробиом кишечника, а аспартам противопоказан при фенилкетонурии (ФКУ). Стевия может вызывать горькое послевкусие.</p>
+        </div>
+        
+        <div class="myth-card truth">
+            <span class="myth-label truth">Факт</span>
+            <h3>"Сироп топинамбура полезен для кишечника"</h3>
+            <p>Действительно: инулин является пребиотиком, питает бифидобактерии, улучшает пищеварение и усвоение кальция. Подтверждено исследованиями.</p>
+        </div>
+        
+        <div class="myth-card">
+            <span class="myth-label myth">Миф</span>
+            <h3>"Коричневый сахар намного полезнее белого"</h3>
+            <p>На самом деле: разница минимальна. Коричневый сахар содержит лишь незначительное количество мелассы (патоки), калорийность и ГИ практически идентичны.</p>
+        </div>
+        
+        <div class="myth-card truth">
+            <span class="myth-label truth">Факт</span>
+            <h3>"Сахар ускоряет старение кожи"</h3>
+            <p>Действительно: процесс гликации коллагена под действием избытка глюкозы приводит к потере эластичности кожи и образованию морщин.</p>
+        </div>
+    </section>
+    
+    <!-- Задания -->
+    <section id="tasks">
+        <h2 class="section-title">Проверьте знания</h2>
+        <p class="section-subtitle">Интерактивные задания с пояснениями</p>
+        
+        <div class="quiz-section">
+            <!-- Задание 1 -->
+            <div class="task-card">
+                <h3><i class="fas fa-question-circle"></i> Задание 1</h3>
+                <p><strong>Почему при употреблении сахара быстро появляется чувство голода?</strong></p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation1')">
+                        А) Потому что сахар не содержит витаминов
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'explanation1')">
+                        Б) Из-за резкого скачка и падения уровня глюкозы в крови
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation1')">
+                        В) Потому что сахар разрушает зубы
+                    </button>
+                </div>
+                <div id="explanation1" class="explanation">
+                    <strong>Правильный ответ: Б</strong><br><br>
+                    <strong>Почему не А:</strong> Отсутствие витаминов ("пустые калории") влияет на общее здоровье, но не вызывает быстрый голод. Голод регулируется уровнем глюкозы.<br><br>
+                    <strong>Почему не В:</strong> Разрушение зубов — долгосрочный эффект, не связанный с механизмом голода.<br><br>
+                    <strong>Почему Б верно:</strong> При высоком ГИ (65) сахар быстро всасывается, вызывая резкий скачок инсулина. Инсулин быстро снижает глюкозу, и мозг получает сигнал о "энергетическом кризисе" — чувство голода возвращается быстро.
+                </div>
+            </div>
+            
+            <!-- Задание 2 -->
+            <div class="task-card">
+                <h3><i class="fas fa-question-circle"></i> Задание 2</h3>
+                <p><strong>Какое вещество является пребиотиком и питает полезные бактерии кишечника?</strong></p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation2')">
+                        А) Аспартам
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation2')">
+                        Б) Сахароза
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'explanation2')">
+                        В) Инулин из сиропа топинамбура
+                    </button>
+                </div>
+                <div id="explanation2" class="explanation">
+                    <strong>Правильный ответ: В</strong><br><br>
+                    <strong>Почему не А:</strong> Аспартам — синтетический подсластитель, не усваивается организмом и не является питательным веществом для бактерий. Более того, может нарушать микробиом.<br><br>
+                    <strong>Почему не Б:</strong> Сахароза усваивается в тонком кишечнике и не доходит до толстой кишки, где живут полезные бактерии.<br><br>
+                    <strong>Почему В верно:</strong> Инулин — растворимая клетчатка, не переваривается ферментами человека, но является "едой" для бифидобактерий и лактобактерий в толстой кишке.
+                </div>
+            </div>
+            
+            <!-- Задание 3 -->
+            <div class="task-card">
+                <h3><i class="fas fa-question-circle"></i> Задание 3</h3>
+                <p><strong>Почему эритрит может вызывать вздутие живота, а стевия — нет?</strong></p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'explanation3')">
+                        А) Эритрит всасывается частично, остаток бродит в кишечнике
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation3')">
+                        Б) Стевия имеет меньшую молекулярную массу
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation3')">
+                        В) Эритрит более сладкий, поэтому нужно больше
+                    </button>
+                </div>
+                <div id="explanation3" class="explanation">
+                    <strong>Правильный ответ: А</strong><br><br>
+                    <strong>Почему не Б:</strong> Молекулярная масса не определяет метеоризм. Стевия (стевиолгликозиды) вообще почти не попадает в кишечник — всасывается и выводится с желчью.<br><br>
+                    <strong>Почему не В:</strong> Сладость не связана с газообразованием. Эритрит на самом деле менее сладкий, чем сахар (0.7 от сахарозы).<br><br>
+                    <strong>Почему А верно:</strong> Эритрит — сахарный спирт. Он всасывается на 90% в тонком кишечнике, но оставшиеся 10% попадают в толстую кишку, где бактерии их бродят с выделением газов (H₂, CO₂, метана).
+                </div>
+            </div>
+            
+            <!-- Задание 4 -->
+            <div class="task-card">
+                <h3><i class="fas fa-flask"></i> Задание 4 (химическая задача)</h3>
+                <p><strong>Сколько граммов сахарозы нужно съесть, чтобы получить 800 кДж энергии, если теплота сгорания сахарозы 16,5 кДж/г?</strong></p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation4')">
+                        А) 12,1 г
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'explanation4')">
+                        Б) 48,5 г
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation4')">
+                        В) 13200 г
+                    </button>
+                </div>
+                <div id="explanation4" class="explanation">
+                    <strong>Правильный ответ: Б</strong><br><br>
+                    <strong>Решение:</strong><br>
+                    Дано: Q = 800 кДж, q = 16,5 кДж/г<br>
+                    Формула: m = Q / q<br>
+                    m = 800 / 16,5 = 48,48... ≈ 48,5 г<br><br>
+                    <strong>Почему не А:</strong> Это результат деления 800 на 66 (возможно, перепутали с молярной массой сахарозы 342 г/моль).<br><br>
+                    <strong>Почему не В:</strong> Это результат умножения вместо деления (800 × 16,5), что физически бессмысленно.
+                </div>
+            </div>
+            
+            <!-- Задание 5 -->
+            <div class="task-card">
+                <h3><i class="fas fa-balance-scale"></i> Задание 5 (сравнительный анализ)</h3>
+                <p><strong>Диабетик может употреблять сироп топинамбура без ограничений, так как его ГИ ниже сахара. Это верно?</strong></p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation5')">
+                        А) Да, ГИ 40 безопасен для всех диабетиков
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'explanation5')">
+                        Б) Нет, нужен контроль глюкозы и консультация врача
+                    </button>
+                    <button class="option-btn" onclick="checkAnswer(this, false, 'explanation5')">
+                        В) Да, но только при диабете 2 типа
+                    </button>
+                </div>
+                <div id="explanation5" class="explanation">
+                    <strong>Правильный ответ: Б</strong><br><br>
+                    <strong>Почему не А:</strong> ГИ 40 — это "средний" показатель, не "низкий" (низкий — до 35). При диабете 1 типа любое углеводное вещество требует расчёта дозы инсулина.<br><br>
+                    <strong>Почему не В:</strong> При диабете 2 типа тоже нужен контроль. Более того, индивидуальная реакция на инулин может варьироваться.<br><br>
+                    <strong>Почему Б верно:</strong> Любой продукт с углеводами требует индивидуального подхода. Сироп топинамбура содержит фруктозу, которая при избытке может повышать триглицериды. Всегда нужна консультация эндокринолога.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Методические материалы -->
+    <section id="materials" class="worksheet-section">
+        <h2 class="section-title">Методические материалы</h2>
+        <p class="section-subtitle">Готовые материалы для урока и внеурочной работы</p>
+        
+        <div class="method-grid">
+            <div class="method-card">
+                <h3><i class="fas fa-chalkboard-teacher"></i> Сценарий урока</h3>
+                <p>Практико-ориентированный урок химии (45 минут)</p>
+                <ul>
+                    <li>Вступительная беседа (5 мин)</li>
+                    <li>Дегустация и сравнение (10 мин)</li>
+                    <li>Работа с таблицами (15 мин)</li>
+                    <li>Разбор мифов (10 мин)</li>
+                    <li>Итоговое тестирование (5 мин)</li>
+                </ul>
+                <a href="https://docs.google.com/presentation/d/1_bFLwwwDTWTEE_32NbbMTp0QkMhU3W0s/edit" target="_blank" class="download-btn">
+                    <i class="fas fa-download"></i> Скачать сценарий
+                </a>
+            </div>
+            
+            <div class="method-card">
+                <h3><i class="fas fa-file-alt"></i> Рабочий лист №1</h3>
+                <p>"Сравнительный анализ подсластителей"</p>
+                <ul>
+                    <li>Таблица для заполнения</li>
+                    <li>Вопросы на понимание</li>
+                    <li>Задачи на расчёт ГИ</li>
+                    <li>Задание на исследование</li>
+                </ul>
+                <button class="download-btn" onclick="downloadWorksheet(1)">
+                    <i class="fas fa-download"></i> Скачать PDF
+                </button>
+            </div>
+            
+            <div class="method-card">
+                <h3><i class="fas fa-file-alt"></i> Рабочий лист №2</h3>
+                <p>"Влияние на организм: схемы и таблицы"</p>
+                <ul>
+                    <li>Схема метаболизма глюкозы</li>
+                    <li>Таблица "Миф или факт"</li>
+                    <li>Задание на анализ состава</li>
+                    <li>Практическое задание</li>
+                </ul>
+                <button class="download-btn" onclick="downloadWorksheet(2)">
+                    <i class="fas fa-download"></i> Скачать PDF
+                </button>
+            </div>
+            
+            <div class="method-card">
+                <h3><i class="fas fa-presentation"></i> Презентация</h3>
+                <p>Готовая презентация для проектора</p>
+                <ul>
+                    <li>15 слайдов</li>
+                    <li>Инфографика</li>
+                    <li>Анимации процессов</li>
+                    <li>Вопросы для обсуждения</li>
+                </ul>
+                <a href="https://docs.google.com/presentation/d/1_bFLwwwDTWTEE_32NbbMTp0QkMhU3W0s/edit" target="_blank" class="download-btn">
+                    <i class="fas fa-external-link-alt"></i> Открыть в Google Slides
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Инфографика -->
+    <section class="infographic-section">
+        <h2 class="section-title">Влияние на организм</h2>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-tooth"></i></div>
+                <h3>Зубы</h3>
+                <p>Сахар → бактерии → кислота → деминерализация эмали. Заменители и топинамбур безопасны для зубов.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Глюкоза</h3>
+                <p>Сахар: резкий скачок. Топинамбур: плавное повышение. Заменители: стабильный уровень.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-bacteria"></i></div>
+                <h3>Микробиом</h3>
+                <p>Инулин топинамбура питает бифидобактерии. Сахар и аспартам нарушают баланс.</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-weight"></i></div>
+                <h3>Метаболизм</h3>
+                <p>Низкий ГИ → стабильный инсулин → контроль веса. Высокий ГИ → резистентность → ожирение.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Выводы -->
+    <section>
+        <h2 class="section-title">Выводы для урока</h2>
+        <div class="hypothesis-box" style="border-left-color: var(--success);">
+            <i class="fas fa-check-circle" style="color: var(--success); margin-right: 0.5rem;"></i>
+            <strong>Итоговые тезисы:</strong><br><br>
+            1. <strong>Сироп топинамбура</strong> — лучший компромисс: низкий ГИ, пребиотик, минералы.<br>
+            2. <strong>Стевия/эритрит</strong> — оптимально для диабетиков и контроля веса.<br>
+            3. <strong>Сахар</strong> — минимизировать, использовать только как исключение.<br>
+            4. Выбор подсластителя — индивидуален и требует понимания химии веществ.
+        </div>
+    </section>
+    
+    <!-- Источники -->
+    <section class="sources-section">
+        <h3>Источники и литература</h3>
+        <ul class="sources-list">
+            <li><a href="https://www.verywellfit.com" target="_blank">Verywell Fit</a></li>
+            <li><a href="https://glycemic-index.net" target="_blank">Glycemic Index Database</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov" target="_blank">PubMed Central</a></li>
+            <li><a href="https://www.fda.gov" target="_blank">FDA.gov</a></li>
+            <li><a href="https://www.webmd.com" target="_blank">WebMD</a></li>
+            <li><a href="https://www.who.int" target="_blank">WHO</a></li>
+        </ul>
+        <p style="margin-top: 2rem; opacity: 0.8;">
+            <i class="fas fa-info-circle"></i> Материалы подготовлены для практико-ориентированных уроков химии
+        </p>
+    </section>
+    
+    <!-- Кнопки -->
+    <button class="share-btn" onclick="shareResult()">
+        <i class="fas fa-share-alt"></i>
+        <span>Поделиться</span>
+    </button>
+    
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // GSAP анимации
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.to('.hero h1', {
+            opacity: 1,
+            y: 0,
+            duration: 1.5,
+            ease: 'power3.out',
+            delay: 0.3
+        });
+        
+        gsap.to('.hero-subtitle', {
+            opacity: 1,
+            duration: 1.5,
+            ease: 'power3.out',
+            delay: 0.8
+        });
+        
+        // Анимация карточек
+        gsap.utils.toArray('.flip-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                delay: i * 0.2,
+                ease: 'back.out(1.7)'
+            });
+        });
+        
+        // Прогресс-бар
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+            
+            // Кнопка наверх
+            if (winScroll > 500) {
+                document.getElementById('scrollTop').classList.add('show');
+            } else {
+                document.getElementById('scrollTop').classList.remove('show');
+            }
+        });
+        
+        // Проверка ответов
+        function checkAnswer(btn, isCorrect, explanationId) {
+            const parent = btn.closest('.task-card');
+            const buttons = parent.querySelectorAll('.option-btn');
+            const explanation = document.getElementById(explanationId);
+            
+            buttons.forEach(b => {
+                b.classList.add('disabled');
+                if (b === btn) {
+                    if (isCorrect) {
+                        b.classList.add('correct');
+                    } else {
+                        b.classList.add('wrong');
+                        explanation.classList.add('wrong-answer');
+                    }
+                }
+            });
+            
+            explanation.classList.add('show');
+            explanation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Скачивание рабочих листов
+        function downloadWorksheet(num) {
+            const content = num === 1 ? 
+                `РАБОЧИЙ ЛИСТ №1\nСравнительный анализ подсластителей\n\nЗадание 1: Заполните таблицу\n| Параметр | Сахар | Стевия | Эритрит | Топинамбур |\n| ГИ | | | | |\n| Калории | | | | |\n| Влияние на инсулин | | | | |\n\nЗадание 2: Рассчитайте, сколько энергии получит организм от 50г сахара, если 1г = 16,5 кДж.\n\nЗадание 3: Объясните, почему сироп топинамбура вызывает более длительную сытость, чем сахар.` :
+                `РАБОЧИЙ ЛИСТ №2\nВлияние на организм\n\nЗадание 1: Расставьте стрелки в схеме:\nСахар → [?] → Инсулин → [?] → Жироотложение\n\nЗадание 2: Миф или факт?\nа) Сахарозаменители можно есть без ограничений\nб) Инулин — пребиотик\nв) Коричневый сахар намного полезнее белого\n\nЗадание 3: Проведите домашнее исследование: сравните сладость разных продуктов (сахар, стевия, мед) при одинаковой массе.`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Рабочий_лист_${num}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        // Поделиться
+        function shareResult() {
+            const text = "Методические материалы по химии: сахар, сахарозаменители и сироп топинамбура. Готовые задания, тесты и рабочие листы для уроков.";
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Химия сладкого',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Ссылка скопирована!');
+                });
+            }
+        }
+        
+        // Прокрутка наверх
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
